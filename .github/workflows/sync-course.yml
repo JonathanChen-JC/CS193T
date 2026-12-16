@@ -1,0 +1,58 @@
+name: Sync Stanford CS193T & Keep Supabase Active
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Stanford CS193T website, Slides & YouTube playlist
+        run: npm run sync
+
+      - name: Commit & push upstream course updates (only when diff exists)
+        run: |
+          if [ -n "$(git status --porcelain src/data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/course-manifest.json src/data/sync-changelog.json
+            git commit -m "chore(sync): align CS193T upstream course materials"
+            git push
+          else
+            echo "No upstream changes detected."
+          fi
+
+      - name: Optional Supabase anti-pause heartbeat
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            curl -fsS -X POST "$SUPABASE_URL/rest/v1/rpc/health_ping" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{}'
+            echo ""
+            echo "Supabase health_ping succeeded."
+          else
+            echo "Supabase secrets not configured; skipping heartbeat."
+          fi

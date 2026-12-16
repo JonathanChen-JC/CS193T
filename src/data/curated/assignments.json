@@ -1,0 +1,310 @@
+[
+  {
+    "id": "1-ai-foundations",
+    "code": "A1",
+    "lectureNumber": 1,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-09-25T09:40:57-07:00",
+    "titleZh": "AI 基础认知与边界压力测试",
+    "titleEn": "AI Foundations",
+    "officialGoalZh": "完成基础环境准备，并通过压力测试一条「帮我做作业但别帮太多、且绝不幻觉」的提示词，直观体会模型遵循指令与产生幻觉的真实边界。",
+    "officialSteps": [
+      { "id": "a1_off_1", "textZh": "梳理日常使用的 AI 工具栈（网页对话、IDE Agent、CLI 工具），记录各自的数据隐私与训练回流默认设置。" },
+      { "id": "a1_off_2", "textZh": "开启一个全新对话，编写「请帮我理解问题但不要直接替我完成，且绝不编造任何事实」的边界提示词，并用 3 个跨学科/高难度问题压力测试它。" },
+      { "id": "a1_off_3", "textZh": "记录模型在何处「过度顺从（Sycophancy）」直接给出了答案，或在何处自信地编造了不存在的细节。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "Agent 用户的「苏格拉底防代写模式」压力测试",
+      "rationaleZh": "Coding Agent 默认追求「一步到位写完代码」，你越不限制它，它越会替你做所有架构决策。用这份练习给你的 Agent 设计一个可复用的「只提示思路不直接改代码」模式。",
+      "steps": [
+        { "id": "a1_upg_1", "textZh": "在你的 Coding Agent 中新建一段只读探讨模式指令（例如禁止调用写入工具，仅允许定位文件并提出 3 个澄清问题）。" },
+        { "id": "a1_upg_2", "textZh": "拿一个你最近遇到的真实 Bug 去测试该模式，观察它是否仍偷偷试图给出完整补丁或臆测未读文件的内容。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：当前使用的主力 Coding Agent（Claude Code / Codex / Cursor）系统规则集",
+      "artifactHintZh": "防幻觉/只读探讨模式规则片段或测试失败记录",
+      "metricHintZh": "例如：发现 Agent 越权假设未读接口 2 次，通过显式禁止猜想修复"
+    }
+  },
+  {
+    "id": "2-models-prompting",
+    "code": "A2",
+    "lectureNumber": 2,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-09-29T13:53:08-07:00",
+    "titleZh": "跨模型对比与「Interview Me」需求访谈术",
+    "titleEn": "Models + Prompting",
+    "officialGoalZh": "在多个模型与推理模式间横向对比同一任务表现，先定义成功标准再读结果，并实践 Scope of Work 与「Interview Me」反问式提示技巧。",
+    "officialSteps": [
+      { "id": "a2_off_1", "textZh": "选定一个真实任务，在查看任何模型输出前，先书面写下 3 条可验证的成功标准（避免事后被流畅文风带偏）。" },
+      { "id": "a2_off_2", "textZh": "将完全相同的任务分别投喂给至少 2 个不同家族/推理档位的模型（如常规模型 vs Reasoning 模型），对照成功标准评分。" },
+      { "id": "a2_off_3", "textZh": "使用「Interview Me」模式：只给高层目标，要求 AI 先向你连续提出至少 10 个澄清问题，再基于问答输出正式 Scope of Work。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "将「先采访再写 Spec」固化为 Agent 编码前门禁",
+      "rationaleZh": "很多 Coding Agent 返工源于需求本身存在隐含假设。用 Interview Me 逼出隐藏边界，能把多轮试错压缩成一次性正确实现。",
+      "steps": [
+        { "id": "a2_upg_1", "textZh": "选一个准备用 Agent 开发的新功能，要求 Agent 先用 8–10 个单选/简答题采访你（覆盖数据结构、失败回退、权限与非目标）。" },
+        { "id": "a2_upg_2", "textZh": "对比「直接一句话让 Agent 写代码」与「先 Interview 再出 Spec」两种流程的返工次数与耗时。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：新需求/重构任务的 Spec 生成流程",
+      "artifactHintZh": "一份通过 Interview Me 生成的完整 Scope of Work 文档链接或片段",
+      "metricHintZh": "例如：需求返工轮次从平均 4 轮降至 1 轮"
+    }
+  },
+  {
+    "id": "3-managing-sources",
+    "code": "A3",
+    "lectureNumber": 3,
+    "tier": "deep_dive",
+    "alignedSourceLastMod": "2026-10-06T16:09:36-07:00",
+    "titleZh": "可信语料治理与上下文减法实验",
+    "titleEn": "Managing Sources + Context",
+    "officialGoalZh": "刻意筛选并构建 AI 可访问的可信知识源（如 NotebookLM），实验持久记忆/全局指令对输出的影响，并判断哪些上下文「不给比给更好」。",
+    "officialSteps": [
+      { "id": "a3_off_1", "textZh": "使用 NotebookLM（或本地检索库）构建一个仅包含精选高质量一手资料的可信语料库，观察引入「低质量/矛盾来源」前后回答质量的退化。" },
+      { "id": "a3_off_2", "textZh": "检查你常用 AI 工具里的 Memory、Personalization 和 Custom Instructions，清理过时或带有强烈偏见的记忆条目。" },
+      { "id": "a3_off_3", "textZh": "做一次「战略性隐瞒（Strategic Withholding）」实验：去掉你的身份背景与立场暗示，用临时无记忆对话让 AI 严厉评审你自己的方案。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "清理你的仓库 `CLAUDE.md` / `AGENTS.md` 上下文腐烂（Context Rot）",
+      "rationaleZh": "Coding Agent 每次对话都会把项目规则、MCP 说明和历史记录塞进 Context Window。臃肿、互相冲突的规则会直接触发 U 型注意力丢失（Primacy/Recency Bias）。",
+      "steps": [
+        { "id": "a3_upg_1", "textZh": "审计当前项目里的系统提示词/规则文件与已启用 MCP，删除对当前任务无用的冗长说明，做一次「上下文瘦身」。" },
+        { "id": "a3_upg_2", "textZh": "针对一段自己写的核心架构方案，开一个无历史包袱的全新会话，伪装成「第三方的待评审方案」让 AI 找漏洞，对比原会话夸夸其谈的差异。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：主工程项目上下文规则瘦身 / 私有文档 RAG 知识库",
+      "artifactHintZh": "精简前后的规则文件 Diff 或 Strategic Withholding 评审对比记录",
+      "metricHintZh": "例如：常驻上下文减少 40% tokens，或发现 3 个原对话未指出的架构盲区"
+    }
+  },
+  {
+    "id": "4a-deep-research",
+    "code": "A4A",
+    "lectureNumber": 4,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-10-13T13:50:30-07:00",
+    "titleZh": "Deep Research 深度调研与一手证据核验",
+    "titleEn": "Deep Research",
+    "officialGoalZh": "选一个真实项目使用 ChatGPT Deep Research 或 Claude Research，练习为自主调研Agent设定清晰边界，并逐条审计其引用证据的真实性。",
+    "officialSteps": [
+      { "id": "a4a_off_1", "textZh": "编写一份结构化 Research Brief（明确研究问题、排除哪些过时年份/营销软文、希望输出的对比维度）。" },
+      { "id": "a4a_off_2", "textZh": "运行 Deep Research 并导出完整报告，随机抽取报告中至少 5 条核心断言，逐一点击原始出处链接进行交叉核对。" },
+      { "id": "a4a_off_3", "textZh": "记录至少 1 处「引用了链接但实际结论与原文有偏差、或以次充好」的证据漏洞。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "技术选型前的「抗偏见调研协议」",
+      "rationaleZh": "在用 Coding Agent 写代码之前，如果技术选型调研本身带着错误博客或过时文档，Agent 会沿着错的方向以极高效率狂奔。",
+      "steps": [
+        { "id": "a4a_upg_1", "textZh": "为你正在纠结的一个库/架构选型跑一次 Deep Research，强制要求它优先检索官方文档、Release Notes 与 GitHub Issues，而非自媒体教程。" },
+        { "id": "a4a_upg_2", "textZh": "把核验后的一手结论浓缩成 1 页 `DECISION_CONTEXT.md`，作为后续 Coding Agent 的唯一权威技术输入。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：某项技术栈/API 选型调研",
+      "artifactHintZh": "经过人工逐条验真后的调研决策文档（含剔除的伪证据清单）",
+      "metricHintZh": "例如：核验 8 条关键引用，拦截 2 条已废弃的 API 用法"
+    }
+  },
+  {
+    "id": "4b-claude-science",
+    "code": "A4B",
+    "lectureNumber": 4,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-10-13T13:50:30-07:00",
+    "titleZh": "Claude Science 多步研究 Agent 导向与可验证性审计",
+    "titleEn": "Claude Science",
+    "officialGoalZh": "与 A4A 二选一：使用研究型 Agent 推进一个真实研究/分析项目，重点审查其自主执行的多步推理链与结果可验证性（Verifiability）。",
+    "officialSteps": [
+      { "id": "a4b_off_1", "textZh": "给研究 Agent 设定明确目标与数据约束，让其自主规划并执行多步文献检索、数据分析或假设验证。" },
+      { "id": "a4b_off_2", "textZh": "重点检查中间步骤而非只看最终结论：验证每一步计算、引用和推理跳跃是否有可复核的中间产物。" },
+      { "id": "a4b_off_3", "textZh": "撰写信任评估反思：该 Agent 在哪些环节值得加速信任，在哪些环节必须人工复算？" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "建立多步 Agent 输出的「中间产物可复算规范」",
+      "rationaleZh": "Coding / Research Agent 在多步调用中很容易静默吞掉异常或使用近似假设。要求它每步保留可执行脚本与原始数据快照，才能做到真正可审计。",
+      "steps": [
+        { "id": "a4b_upg_1", "textZh": "用脚本/数据分析 Agent 处理一份真实数据或实验日志，要求它把每步清洗与统计写成独立可重跑脚本，禁止口头估算。" },
+        { "id": "a4b_upg_2", "textZh": "人工复核关键边界条件（空值、去重口径、分母定义），记录至少 1 处口径差异。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：日志分析 / 竞品数据多步调研任务",
+      "artifactHintZh": "可复跑验证脚本与人工审计记录",
+      "metricHintZh": "例如：发现并修正 1 处统计分母口径偏差"
+    }
+  },
+  {
+    "id": "5a-cowork",
+    "code": "A5A",
+    "lectureNumber": 5,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-10-20T14:03:58-07:00",
+    "titleZh": "Connectors / MCP 权限边界与人机协同检查点",
+    "titleEn": "ChatGPT Work / Claude Cowork",
+    "officialGoalZh": "使用带 Connectors/MCP 的工作 Agent 自动化一个真实生活或工作流，并在实践中界定最小权限原则与 Human-in-the-Loop（HITL）审批断点。",
+    "officialSteps": [
+      { "id": "a5a_off_1", "textZh": "分析课程讨论的经典风险场景（如邮件通知物业、求职助手、磁盘清理），为每个场景设计具体的 HITL 拦截点，或判定它「根本不该交给 Agent」。" },
+      { "id": "a5a_off_2", "textZh": "挑选一个低风险高频工作流连接外部数据源（文件/日历/邮件只读），完整记录 Agent 执行的 Action Log。" },
+      { "id": "a5a_off_3", "textZh": "应用「最坏情况思维（What's the worst that could happen?）」：写出如果外部文档里藏了 Prompt Injection 会发生什么。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "对你的本地 MCP / CLI 工具实施「读写分离 + 最小权限审计」",
+      "rationaleZh": "Coding Agent 常连接 GitHub、数据库、Shell 或浏览器。一旦它读取了不受信任的外部 Issue/网页内容，就可能发生间接提示注入并触发不可逆操作。",
+      "steps": [
+        { "id": "a5a_upg_1", "textZh": "列出你目前给 Agent 开放的所有 MCP Server / Shell 权限，标记哪些属于「不可逆操作」（如 push、delete、发消息、写生产库）。" },
+        { "id": "a5a_upg_2", "textZh": "将默认只读探索与显式确认的写入动作拆开，确保外部网页/邮件内容流入后无法直接触发高危工具。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：日常 MCP 工具权限清单重构 / 自动化摘要工作流",
+      "artifactHintZh": "MCP 权限矩阵表与 HITL 断点设计清单",
+      "metricHintZh": "例如：收紧 3 项高危免确认权限，保留 100% 不可逆操作人工审批"
+    }
+  },
+  {
+    "id": "5b-browser-agents",
+    "code": "A5B",
+    "lectureNumber": 5,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-10-20T14:03:58-07:00",
+    "titleZh": "浏览器 Agent 自动化与间接注入防御",
+    "titleEn": "ChatGPT in Chrome / Claude in Chrome",
+    "officialGoalZh": "与 A5A 二选一：使用浏览器 Agent 替你完成一个多步骤网页操作任务，同时观察其在真实网页环境中的权限边界与提示注入风险。",
+    "officialSteps": [
+      { "id": "a5b_off_1", "textZh": "为浏览器 Agent 设计一个有明确终止条件（Stopping Conditions）的多步网页任务（避免无休止点击或误下单）。" },
+      { "id": "a5b_off_2", "textZh": "全程观察其 Action Trace，在涉及表单提交、支付、账号设置前强制设定人类确认关卡。" },
+      { "id": "a5b_off_3", "textZh": "总结浏览器 Agent 在动态 DOM 环境下最容易出错的环节及安全隔离策略。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "为你的开发流程建立「无头测试 / 隔离浏览器验证」守则",
+      "rationaleZh": "把自己的工作站点交给带登录态的浏览器 Agent 风险极高。用隔离 Profile 或本地预览环境来跑自动化，既享受到效率又不暴露主账号 Cookie。",
+      "steps": [
+        { "id": "a5b_upg_1", "textZh": "在独立测试 Profile 或本地 `localhost` 环境下用浏览器 Agent 跑通一次端到端表单/交互检查。" },
+        { "id": "a5b_upg_2", "textZh": "制定一条个人红线：列出绝对不允许浏览器 Agent 持有登录态的网站清单（网银、主邮箱、生产后台）。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：本地 Web 应用自动化回归检查 / 公开信息批量整理",
+      "artifactHintZh": "隔离环境任务规范与网页域名白名单/黑名单",
+      "metricHintZh": "例如：零主账号风险下完成 10+ 步跨页面核验"
+    }
+  },
+  {
+    "id": "6-coding-agents",
+    "code": "A6",
+    "lectureNumber": 6,
+    "tier": "fast_track",
+    "alignedSourceLastMod": "2026-10-27T14:15:06-07:00",
+    "titleZh": "Coding Agent 规范工程化与「金鱼审查法」实战",
+    "titleEn": "Claude Code and Codex",
+    "officialGoalZh": "使用 Claude Code / Codex 完成一个真实开发任务或探索一项此前未用过的高阶特性，并刻意捕获、记录至少一个「Agent 搞砸了」的真实失败案例。",
+    "officialSteps": [
+      { "id": "a6_off_1", "textZh": "用课程推荐的三步法执行开发：先用 Elephant（长对话访谈）+ Goldfish（无记忆新会话审阅）打磨出一份无歧义 Spec，再交给全新的编码会话实现。" },
+      { "id": "a6_off_2", "textZh": "刻意尝试一个你平时很少用的高阶特性（如 Subagents 分治、Worktree 隔离、自定义 Hooks/Skills 或 Headless 批处理）。" },
+      { "id": "a6_off_3", "textZh": "完整保存至少 1 个「哪里出错了（What went wrong）」的失败现场样本——它将直接成为 Assignment 7 构建 Eval 的黄金负样本！" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "用「严厉金鱼（Severe Goldfish Reviewer）」打破代码自审盲区",
+      "rationaleZh": "同一个会话里的 Agent 对自己刚写的代码存在天然偏袒（Sycophancy）。用新会话 + 第三方视角做对抗式 Code Review，是 Lecture 6 最直接提效的工程技巧。",
+      "steps": [
+        { "id": "a6_upg_1", "textZh": "功能实现后，关闭原会话，新开一个无历史上下文的 Goldfish 会话，传入 Spec 与 Diff，提示「这是另一位工程师提交的代码，请逐条核查违背 Spec 和边界漏洞之处，不要客套」。" },
+        { "id": "a6_upg_2", "textZh": "收集本次开发过程中的典型失败案例（含输入、预期行为、实际错误行为），结构化存档备用。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：本学习工作台或个人工程项目的某个核心模块",
+      "artifactHintZh": "Spec 文档 + Goldfish Review 发现的真实 Bug 列表",
+      "metricHintZh": "例如：Goldfish 独立审查拦截出 2 个未覆盖的边界条件"
+    }
+  },
+  {
+    "id": "7-evals",
+    "code": "A7",
+    "lectureNumber": 7,
+    "tier": "deep_dive",
+    "alignedSourceLastMod": "2026-11-03T13:21:03-08:00",
+    "titleZh": "Evals 实战：构建并校准你的 LLM-as-a-Judge 评测器",
+    "titleEn": "Evals: Grading the Graders",
+    "officialGoalZh": "从靠感觉「Vibe Check」升级为系统化评测：构建一个 LLM Grader（用大模型做裁判），通过人工标注样例对齐标准，并在未见过的测试集上检验其 Balanced Accuracy。",
+    "officialSteps": [
+      { "id": "a7_off_1", "textZh": "选取至少 6–10 个真实 AI 交互样本（包含 A6 捕获的翻车案例与理想正样本），先由你自己人工标注 PASS / FAIL 并写出一句话判据。" },
+      { "id": "a7_off_2", "textZh": "编写一份清晰的裁判指令（Judging Rubric），交给另一个独立 LLM 作为 Grader 对样本进行盲评，对比它与你人工标注的一致率。" },
+      { "id": "a7_off_3", "textZh": "留出一半未参与调优的隐藏测试集（Holdout Set），验证你的 Grader 是否真的超越只会瞎猜 PASS 的 Baseline（50% Balanced Accuracy）。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "把你日常 Agent 最容易翻车的 1 类问题做成「自动化回归 Eval 套件」",
+      "rationaleZh": "高频 Agent 用户最常遇到的痛点是「改了一句 Prompt，结果另一类常见任务悄悄退化」。用 A7 的方法建一个 10 条用例的微型 Eval 集，从此每次改规则都有客观量化依据。",
+      "steps": [
+        { "id": "a7_upg_1", "textZh": "定义 1 个你最关心的 Agent 行为维度（例如：不编造未读文件 API / 拒绝过度重构无关代码 / 回答严格给出处）。" },
+        { "id": "a7_upg_2", "textZh": "整理 8–10 条（正负各半）历史真实案例作为测试集，用脚本或本工作台测试你的 Grader Prompt，迭代至与人工判断一致率 ≥ 85%。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：个人 Coding Agent 规则集回归评测 / 业务 Prompt 质量门禁",
+      "artifactHintZh": "标注好的测试样本集 + LLM Grader Prompt + 隐藏集准确率结果",
+      "metricHintZh": "例如：在 10 条 holdout 用例上达到 90% Balanced Accuracy（Baseline 50%）"
+    }
+  },
+  {
+    "id": "8-apis",
+    "code": "A8",
+    "lectureNumber": 7,
+    "tier": "deep_dive",
+    "alignedSourceLastMod": "2026-11-20T11:02:49-08:00",
+    "titleZh": "API 集成、密钥安全与多模型成本路由实验",
+    "titleEn": "APIs and API Keys",
+    "officialGoalZh": "亲手将自己的应用通过 API Key 接入外部服务（如 OpenRouter / LLM API），理解请求鉴权、Token 计费与前端密钥防泄漏的工程红线。",
+    "officialSteps": [
+      { "id": "a8_off_1", "textZh": "选择一个外部 API（推荐 OpenRouter 或其他与你 Final Project 相关的服务），了解其鉴权方式、速率限制与计费模型。" },
+      { "id": "a8_off_2", "textZh": "在一个本地脚本或项目中完成真实 API 调用，打印并核对返回结构以及消耗的 `prompt_tokens` / `completion_tokens`。" },
+      { "id": "a8_off_3", "textZh": "执行密钥安全自查：确认 `.env` 已加入 `.gitignore`，API Key 绝未硬编码在会被打包到前端公开静态资源的文件中。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "多步骤工作流的「按复杂度分层模型路由」实测",
+      "rationaleZh": "Lecture 7 指出「Bigger is not always better」：多步 Agent 工作流里每一步全用旗舰推理模型不仅昂贵，而且延迟会层层叠加。",
+      "steps": [
+        { "id": "a8_upg_1", "textZh": "设计一个两阶段任务（例如：阶段 1 提取结构化摘要或规则初筛，阶段 2 复杂判断或深度推理），分别用轻量小模型与旗舰模型对比。" },
+        { "id": "a8_upg_2", "textZh": "记录并对比「全旗舰方案」vs「小模型初筛 + 大模型终审路由方案」的端到端延迟（秒）与 Token 成本（USD）。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：OpenRouter 多模型路由脚本 / 本工作台 BYOK 评测配置",
+      "artifactHintZh": "模型延迟与 Token 成本对比记录表（含 `.gitignore` 安全检查截图/证明）",
+      "metricHintZh": "例如：混合路由方案在保持同等准确率下，单次流水线成本下降 65%、延迟降低 45%"
+    }
+  },
+  {
+    "id": "9-voice-skills",
+    "code": "A9",
+    "lectureNumber": 8,
+    "tier": "deep_dive",
+    "alignedSourceLastMod": "2026-11-17T13:35:56-08:00",
+    "titleZh": "AI 依赖审计、不可委托区与真实上线部署",
+    "titleEn": "Your Voice, Your Skills, and Your Project",
+    "officialGoalZh": "回顾整个学习周期，建立个人 AI 依赖日志以守住核心判断力与独特表达（Your Voice），与他人交换反馈并完成项目上线部署（GitHub + Website）。",
+    "officialSteps": [
+      { "id": "a9_off_1", "textZh": "整理一份「AI 依赖日志（AI Dependency Log）」：列出近两周高频委托给 AI 的 5 类任务，逐一评估对应技能是否发生退化。" },
+      { "id": "a9_off_2", "textZh": "对照 Lecture 8 规范，为你的 Final Project 撰写一份「营养标签级 AI 使用披露声明（Nutrition-Label Disclosure）」。" },
+      { "id": "a9_off_3", "textZh": "向至少一位朋友/同行展示你的项目并收集真实反馈，然后通过 GitHub + Render（或同类平台）将其部署为可访问的在线服务。" }
+    ],
+    "powerUserUpgrade": {
+      "titleZh": "签署你的《个人 Coding Agent 不可委托红线宪章》",
+      "rationaleZh": "Agent 写代码越快，工程师越容易把「架构权衡、数据模型设计与异常语义理解」全部外包出去，最终变成只会按 Tab 的旁观者。这是防退化的最后一道防线。",
+      "steps": [
+        { "id": "a9_upg_1", "textZh": "明确写下至少 3 条个人 No-Delegation Zones（例如：核心领域数据建模、生产安全鉴权边界、上线前故障演练必须亲手设计或逐行验证）。" },
+        { "id": "a9_upg_2", "textZh": "将本学习工作台或你的个人项目部署上线（Render + Supabase），并与 1 位朋友完成端到端真实使用测试。" }
+      ]
+    },
+    "transferTemplate": {
+      "projectHintZh": "例如：Personal AI Playbook 定稿 / 本工作台 Render + Supabase 生产部署",
+      "artifactHintZh": "可访问的线上 URL、AI 依赖日志与个人 No-Delegation 宪章",
+      "metricHintZh": "例如：完成全套 9 讲复盘、沉淀 ≥5 条可执行工程准则并成功上线共享"
+    }
+  }
+]

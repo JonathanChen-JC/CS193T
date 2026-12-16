@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "syncedAt": "2026-12-11T07:14:52.560Z",
+      "contentHash": "d544cae27d4123695b2ed995f0e7796b448d48e7b893b97b20a8e0a8ae791107",
+      "changes": [
+        {
+          "type": "METADATA_REFRESH",
+          "target": "course-manifest",
+          "summary": "Course metadata or extra readings refreshed."
+        }
+      ]
+    },
+    {
+      "syncedAt": "2026-12-11T06:58:53.324Z",
+      "contentHash": "35033abfabb780dd1f78b337eadb0ec0831077d3b726a306e58301032617d9f9",
+      "changes": [
+        {
+          "type": "METADATA_REFRESH",
+          "target": "course-manifest",
+          "summary": "Course metadata or extra readings refreshed."
+        }
+      ]
+    },
+    {
+      "syncedAt": "2026-12-11T06:35:25.119Z",
+      "contentHash": "eb86899c0655965e3424507b32ea6346539f29938405f6890387c138e7a323d2",
+      "changes": [
+        {
+          "type": "INITIAL_SYNC",
+          "target": "course-manifest",
+          "summary": "Initial sync completed: 9 lectures, 11 assignments, 9 YouTube videos."
+        }
+      ]
+    }
+  ]
+}
