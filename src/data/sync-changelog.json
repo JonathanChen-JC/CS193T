@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "syncedAt": "2026-12-17T08:03:34.380Z",
+      "contentHash": "00f7e85d0801bedda59e7a61198f1b34ef8fdf30b0598c2f6f52980b72887118",
+      "changes": [
+        {
+          "type": "METADATA_REFRESH",
+          "target": "course-manifest",
+          "summary": "Course metadata or extra readings refreshed."
+        }
+      ]
+    },
+    {
       "syncedAt": "2026-12-11T07:14:52.560Z",
       "contentHash": "d544cae27d4123695b2ed995f0e7796b448d48e7b893b97b20a8e0a8ae791107",
       "changes": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentHash": "d544cae27d4123695b2ed995f0e7796b448d48e7b893b97b20a8e0a8ae791107",
-  "lastSyncedAt": "2026-12-11T07:14:52.560Z",
+  "contentHash": "00f7e85d0801bedda59e7a61198f1b34ef8fdf30b0598c2f6f52980b72887118",
+  "lastSyncedAt": "2026-12-17T08:03:34.380Z",
   "course": {
     "code": "CS193T",
     "title": "Thinking with AI: Strategies for Effective and Ethical Human-AI Collaboration",
@@ -4858,7 +4858,7 @@
       "url": "https://www.youtube.com/watch?v=RMt6D0oxBDg",
       "embedUrl": "https://www.youtube.com/embed/RMt6D0oxBDg",
       "published": "2026-12-09T18:00:18+00:00",
-      "updated": "2026-12-10T03:13:10+00:00",
+      "updated": "2026-12-11T13:52:10+00:00",
       "thumbnailUrl": "https://i3.ytimg.com/vi/RMt6D0oxBDg/hqdefault.jpg",
       "intro": "Is your use of AI helping you learn, or quietly replacing the learning? In this Stanford CS193T: Thinking with AI lecture, Cynthia Bailey covers how to use AI for learning in a way that serves your long-term interests. She surveys the roles AI can play, from concept explainer and practice-question generator to grader and accessibility aid, and argues that good AI use should make you work harder and struggle more, like a good personal trainer. She then introduces learning science concepts, including Bloom's Taxonomy, transfer, productive struggle, and expectation failure, and shows how to prompt AI to challenge you. The lecture closes with keeping an AI dependency log, defining your own no-delegation zones, preserving your voice, and the disclosure norms that keep communities honest about AI use.",
       "qaList": [
@@ -4897,7 +4897,7 @@
       "url": "https://www.youtube.com/watch?v=QCv-HMzsJ9U",
       "embedUrl": "https://www.youtube.com/embed/QCv-HMzsJ9U",
       "published": "2026-12-10T18:00:09+00:00",
-      "updated": "2026-12-10T18:15:29+00:00",
+      "updated": "2026-12-15T08:10:27+00:00",
       "thumbnailUrl": "https://i2.ytimg.com/vi/QCv-HMzsJ9U/hqdefault.jpg",
       "intro": "Whose work is behind every AI model, and what do we owe the people who made it possible? In this Stanford CS193T: Thinking with AI lecture, Cynthia Bailey reflects on the legacy of human effort behind AI, from the algorithmic contributions of mathematician David Harold Blackwell to the copyrighted creative works that AI ingests during pretraining. She explains how copyright, fair use, and right of publicity apply to AI training data, AI-generated content, journalism, and deepfakes, and what creators are asking for. She then examines exponential growth in AI capability and why it is so hard to plan for, and closes with an overview of Stanford coursework for continuing to learn about AI.",
       "qaList": [
